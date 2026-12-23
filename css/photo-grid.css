@@ -1,0 +1,349 @@
+/* The 143 photos as pockets of a blister pack, one pack for each version. */
+
+.versions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(8px, 2.2vw, 28px);
+}
+
+/* The packs share their five rows, so that the pockets stay level. */
+.pack {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  align-content: start;
+  padding: clamp(18px, 2.2vw, 28px);
+  border-radius: 30px;
+  background: var(--card);
+  box-shadow: 0 18px 40px -22px #0a2a4799, inset 0 0 0 1px var(--line);
+}
+
+.pack h3 {
+  margin: 0;
+}
+
+.pack p {
+  margin: 4px 0 18px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.big {
+  font-size: clamp(34px, 6.4vw, 84px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+
+.pack:last-child .big {
+  color: var(--right);
+}
+
+.pack .speed {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.speed b {
+  display: block;
+}
+
+/* What the versions said about one photo */
+.band > .hint {
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.with-mouse,
+.with-finger {
+  display: none;
+}
+
+@media (hover: hover) {
+  .with-mouse {
+    display: inline;
+  }
+}
+
+@media (hover: none) {
+  .with-finger {
+    display: inline;
+  }
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px 32px;
+  min-height: 176px;
+  margin-bottom: clamp(8px, 2.2vw, 28px);
+  padding: 18px 26px;
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.detail h3 {
+  margin: 0;
+}
+
+.detail h3 .soft {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.detail p {
+  margin: 0 0 10px;
+}
+
+.detail ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 24px;
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  list-style: none;
+}
+
+.detail li {
+  position: relative;
+  padding-inline-start: 20px;
+}
+
+.detail li .mark {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 11px;
+  height: 11px;
+}
+
+.detail li span {
+  display: block;
+}
+
+.detail-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.detail-buttons button {
+  padding-block: 0;
+}
+
+.detail-buttons button:not(:last-child) {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.detail-buttons button:last-child {
+  grid-column: 1 / -1;
+}
+
+/* 13 across and 11 down */
+.cells {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  gap: 3px;
+}
+
+/* An answer. In the table it is a small dot. */
+.mark {
+  border-radius: 50%;
+  background: var(--none);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.mark.right {
+  background: var(--right);
+  box-shadow: none;
+}
+
+.mark.partial {
+  background: linear-gradient(135deg, var(--right) 50%, var(--none) 50%);
+}
+
+.mark.wrong {
+  background: var(--wrong);
+  box-shadow: none;
+}
+
+/* In a pack, light from the top left makes a pill round and an empty pocket hollow. */
+.cells .mark,
+.key .mark {
+  aspect-ratio: 1;
+  box-shadow: inset 1px 2px 3px #0a2a4740, inset 0 0 0 1px var(--edge);
+}
+
+.cells .right,
+.key .right {
+  background: radial-gradient(circle at 34% 28%, #fffb 0 9%, #fff0 26%), var(--right);
+  box-shadow: inset -1px -2px 3px #0a2a4766;
+}
+
+/* A cross as well as a colour */
+.cells .wrong,
+.key .wrong {
+  background:
+    linear-gradient(45deg, #fff0 44%, #fff 44% 56%, #fff0 56%) center / 56% 56% no-repeat,
+    linear-gradient(-45deg, #fff0 44%, #fff 44% 56%, #fff0 56%) center / 56% 56% no-repeat,
+    var(--wrong);
+  box-shadow: inset -1px -2px 3px #0a2a4766;
+}
+
+.cells .off {
+  opacity: 0.16;
+}
+
+.cells .on {
+  z-index: 1;
+  outline: 3px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-block: 26px 16px;
+  font-size: 15px;
+}
+
+.key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.key .mark {
+  width: 20px;
+}
+
+.band > .note {
+  margin-top: 16px;
+  padding: 20px 26px;
+  border-radius: 24px;
+  background: var(--card);
+}
+
+.note p {
+  margin: 0;
+}
+
+@media (hover: hover) {
+  .cells .mark:not(.off) {
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Room for the longest answer, so that the buttons never move */
+  .detail {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: space-between;
+    align-items: start;
+    min-height: 318px;
+    padding: 16px 18px;
+  }
+
+  .detail ul {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 100px;
+  }
+
+  .detail li {
+    display: flex;
+    gap: 8px;
+  }
+
+  .detail li .soft {
+    flex: none;
+  }
+
+  .detail-buttons {
+    grid-template-columns: 56px 56px 1fr;
+  }
+
+  .detail-buttons button:last-child {
+    grid-column: auto;
+  }
+
+  .pack {
+    padding: 14px 9px 11px;
+    border-radius: 18px;
+  }
+
+  .pack h3 {
+    font-size: 16px;
+  }
+
+  .pack p {
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+
+  .pack .speed {
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+
+  .cells {
+    gap: 1px;
+  }
+
+  .cells .mark {
+    box-shadow: inset 0 0 0 1px var(--edge);
+  }
+
+  .cells .right,
+  .cells .wrong {
+    box-shadow: none;
+  }
+
+  .cells .on {
+    outline-width: 2px;
+  }
+}
+
+/* The smallest phones, and folding phones when closed */
+@media (max-width: 340px) {
+  .versions {
+    column-gap: 5px;
+  }
+
+  .pack {
+    padding: 10px 6px 8px;
+    border-radius: 14px;
+  }
+
+  .pack h3 {
+    font-size: 14px;
+  }
+
+  .pack .big {
+    font-size: 27px;
+  }
+
+  .pack p {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .detail-buttons {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .detail-buttons button:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .detail {
+    min-height: 390px;
+  }
+}

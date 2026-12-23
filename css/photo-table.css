@@ -1,0 +1,82 @@
+/* The answer for every photo. On phones, each row becomes a small list. */
+
+.count {
+  font-weight: 600;
+}
+
+.rows {
+  max-height: 580px;
+  overflow-y: auto;
+  border-top: 3px solid var(--shell);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+th,
+td {
+  padding: 12px 14px 12px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  text-align: start;
+  vertical-align: top;
+}
+
+/* The photo chosen in the packs */
+tr.found {
+  background: var(--field);
+  outline: none;
+}
+
+/* Photo names stay whole. */
+.rows td:first-child {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rows td .mark {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-inline-end: 8px;
+}
+
+/* The names line up beside their dot. */
+@media (min-width: 641px) {
+  .rows td:nth-child(n + 3) {
+    padding-inline-start: 19px;
+  }
+
+  .rows td .mark {
+    margin-inline-start: -19px;
+  }
+}
+
+@media (max-width: 640px) {
+  .rows thead {
+    display: none;
+  }
+
+  .rows tr {
+    display: grid;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .rows td {
+    padding: 2px 0 2px 6.4em;
+    border: 0;
+  }
+
+  .rows td::before {
+    float: left;
+    margin-left: -6.4em;
+    color: var(--soft);
+    font-weight: 400;
+    content: attr(data-label);
+  }
+}

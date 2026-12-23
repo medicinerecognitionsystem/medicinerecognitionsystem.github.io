@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://medicinerecognitionsystem.github.io/sitemap.xml

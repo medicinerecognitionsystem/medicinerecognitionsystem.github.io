@@ -1,0 +1,227 @@
+/* Colours for both themes, text, links and controls. */
+
+/* The colours come from the capsule in favicon.svg: its blue #0b5fa5, outline #0b4f8a,
+   lighter blue #9fd0f5, white, and the pale blue #dceaf6 behind it in the profile picture.
+   The deep and dark colours are darker steps of the same blue. Red is the only other
+   colour, and always means a wrong medicine. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #061a2d);
+  --field: light-dark(#dceaf6, #0a2743);
+  --card: light-dark(#fff, #0e3254);
+  --ink: light-dark(#0a2a47, #eef6fd);
+  --soft: light-dark(#3d5a75, #a9c6de);
+  --line: light-dark(#b9d3e8, #24507a);
+  --link: light-dark(#0b4f8a, #9fd0f5);
+  --chosen: light-dark(#0b4f8a, #9fd0f5);
+  --on-chosen: light-dark(#fff, #061a2d);
+  /* What a version answered for a photo */
+  --right: light-dark(#0b5fa5, #4fa3e3);
+  --wrong: light-dark(#c1121f, #f2666a);
+  --none: light-dark(#e6f0f9, #0a2743);
+  --edge: light-dark(#8fb9d9, #3d719f);
+  /* Capsules in the charts: outline, empty half, older program */
+  --shell: light-dark(#0b4f8a, #9fd0f5);
+  --empty: light-dark(#fff, #061a2d);
+  --older: light-dark(#9fd0f5, #2f6796);
+  /* Scrollbars */
+  --thumb: light-dark(#0b5fa5, #4fa3e3);
+  --thumb-hover: light-dark(#0b4f8a, #9fd0f5);
+  --track: light-dark(#dceaf6, #0a2743);
+  --font: ui-rounded, "SF Pro Rounded", "Segoe UI Variable Display", "Segoe UI", system-ui,
+    Roboto, sans-serif;
+}
+
+/* Always dark blue, in both themes. */
+.deep {
+  --bg: #0a355e;
+  --card: #0e4273;
+  --ink: #fff;
+  --soft: #c3def3;
+  --line: #2c6496;
+  --link: #bfe1fa;
+  --right: #9fd0f5;
+  --shell: #dceaf6;
+  --empty: #0a355e;
+  --older: #3b7fb5;
+  background: #0a355e;
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-padding-top: 72px;
+  overscroll-behavior: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* A capsule as the scrollbar where the browser can draw one, and its colours elsewhere. */
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar {
+    width: 16px;
+    height: 16px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 4px solid var(--track);
+    border-radius: 999px;
+    background: var(--thumb);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--thumb-hover);
+  }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: var(--thumb) var(--track);
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 var(--font);
+  overflow-x: clip;
+}
+
+/* On very large monitors everything grows, to stay readable from further away. */
+@media (min-width: 2200px) {
+  html {
+    scroll-padding-top: 90px;
+  }
+
+  body {
+    zoom: 1.25;
+  }
+}
+
+@media (min-width: 3200px) {
+  html {
+    scroll-padding-top: 126px;
+  }
+
+  body {
+    zoom: 1.75;
+  }
+}
+
+h1,
+h2 {
+  margin-top: 0;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+h1 {
+  margin-bottom: 20px;
+  font-size: clamp(40px, 6vw, 76px);
+  line-height: 0.98;
+}
+
+h2 {
+  margin-bottom: 14px;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.04;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin-block: 0 14px;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 3px;
+}
+
+code {
+  overflow-wrap: anywhere;
+}
+
+button,
+input {
+  min-height: 46px;
+  padding: 8px 20px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+}
+
+button {
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+}
+
+button:hover {
+  border-color: var(--chosen);
+}
+
+button[aria-pressed="true"] {
+  border-color: var(--chosen);
+  background: var(--chosen);
+  color: var(--on-chosen);
+}
+
+input {
+  flex: 1 1 220px;
+  max-width: 340px;
+  font-size: 16px;
+}
+
+input::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+
+:focus-visible {
+  outline: 3px solid var(--right);
+  outline-offset: 3px;
+}
+
+.soft {
+  color: var(--soft);
+}
+
+/* Only for screen readers */
+.hidden-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,29 @@
+/* The limits, set like the information label on a medicine box. */
+
+.label {
+  max-width: 1160px;
+  padding: clamp(20px, 3.4vw, 44px);
+  border: 4px solid var(--shell);
+  border-radius: 34px;
+  background: var(--card);
+}
+
+.label h2 {
+  margin: 0;
+  padding-bottom: 14px;
+  border-bottom: 14px solid var(--shell);
+}
+
+.label ul {
+  margin: 0;
+  padding: 0;
+  columns: 2 380px;
+  column-gap: clamp(28px, 5vw, 64px);
+  list-style: none;
+}
+
+.label li {
+  padding-block: 18px;
+  border-bottom: 2px solid var(--line);
+  break-inside: avoid;
+}

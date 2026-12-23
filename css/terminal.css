@@ -1,0 +1,84 @@
+/* The commands to run, as terminal windows. */
+
+.terminal {
+  margin: 14px 0 32px;
+  overflow: hidden;
+  border: 1px solid #2c6496;
+  border-radius: 22px;
+  background: #072a4b;
+  box-shadow: 0 18px 40px -22px #0a2a4799;
+  color: #eef6fd;
+}
+
+.terminal-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 6px 8px 6px 20px;
+  background: #0e4273;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* A small capsule in place of the usual window buttons */
+.terminal-top::before {
+  width: 34px;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fff 50%, #4fa3e3 50%);
+  content: "";
+}
+
+.terminal-top button {
+  min-width: 92px;
+  min-height: 44px;
+  margin-inline-start: auto;
+  border-color: #9fd0f5;
+  background: transparent;
+  color: #fff;
+}
+
+.terminal-top button:hover {
+  background: #9fd0f5;
+  color: #072a4b;
+}
+
+.terminal-top button.copied {
+  border-color: #fff;
+  background: #fff;
+  color: #0b4f8a;
+}
+
+.terminal pre {
+  margin: 0;
+  padding: 18px 20px 20px;
+  font: 14.5px/1.55 Consolas, ui-monospace, Menlo, monospace;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* One command. A long one continues under its own start, not under the prompt. */
+.command {
+  display: block;
+  position: relative;
+  padding-inline-start: 24px;
+}
+
+.command + .command {
+  margin-top: 8px;
+}
+
+/* The prompt is not part of the text, so it is never selected or copied. */
+.command::before {
+  position: absolute;
+  left: 0;
+  color: #9fd0f5;
+  font-weight: 700;
+  content: "›";
+}
+
+.command b {
+  color: #9fd0f5;
+  font-weight: 600;
+}

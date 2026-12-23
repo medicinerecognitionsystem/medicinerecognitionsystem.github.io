@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medicine Recognition System: EasyOCR vs RapidOCR</title>
+<meta name="description" content="EasyOCR and RapidOCR compared on 143 photos of medicine packets. The share of photos with every medicine named correctly rose from 36% to 95%.">
+<meta name="author" content="Manish Majhi">
+<link rel="canonical" href="https://medicinerecognitionsystem.github.io/">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#061a2d" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Medicine Recognition System">
+<meta property="og:title" content="Reading medicine packets: from 36% right to 95%">
+<meta property="og:description" content="Three versions of a program that reads medicine packets, compared on the same 143 photos.">
+<meta property="og:url" content="https://medicinerecognitionsystem.github.io/">
+<meta property="og:image" content="https://medicinerecognitionsystem.github.io/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A blue and white capsule beside the title: Reading medicine packets, from 36% right to 95%">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/photo-grid.css">
+<link rel="stylesheet" href="css/bars.css">
+<link rel="stylesheet" href="css/label.css">
+<link rel="stylesheet" href="css/photo-table.css">
+<link rel="stylesheet" href="css/changes.css">
+<link rel="stylesheet" href="css/terminal.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://medicinerecognitionsystem.github.io/#website",
+      "url": "https://medicinerecognitionsystem.github.io/",
+      "name": "Medicine Recognition System",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://medicinerecognitionsystem.github.io/",
+      "url": "https://medicinerecognitionsystem.github.io/",
+      "name": "Medicine Recognition System: EasyOCR vs RapidOCR",
+      "description": "EasyOCR and RapidOCR compared on 143 photos of medicine packets. The share of photos with every medicine named correctly rose from 36% to 95%.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://medicinerecognitionsystem.github.io/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://medicinerecognitionsystem.github.io/share.png",
+        "width": 1200,
+        "height": 630
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Optical character recognition",
+          "sameAs": "https://en.wikipedia.org/wiki/Optical_character_recognition"
+        },
+        {
+          "@type": "Thing",
+          "name": "EasyOCR",
+          "sameAs": "https://github.com/JaidedAI/EasyOCR"
+        },
+        {
+          "@type": "Thing",
+          "name": "RapidOCR",
+          "sameAs": "https://github.com/RapidAI/RapidOCR"
+        }
+      ],
+      "author": {
+        "@id": "https://medicinerecognitionsystem.github.io/#author"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://medicinerecognitionsystem.github.io/#author",
+      "name": "Manish Majhi"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+<nav aria-label="Sections"><b>Medicine Recognition System</b><div class="links"><a href="#packs">Results</a><a href="#why">Why it improved</a><a href="#speed">Speed</a><a href="#limits">Limits</a><a href="#photos">Every photo</a><a href="#verify">Check it yourself</a><a href="#repos">Code</a></div></nav>
+</header>
+<main>
+<section class="band deep hero">
+<div class="opening">
+<div>
+<h1>Reading medicine packets: from 36% right to 95%</h1>
+<p>We built three versions of a program that reads a photo of a medicine packet and names the medicine. All three were tested on the same 143 photos.</p>
+</div>
+<svg class="capsule" viewBox="84 84 512 512" aria-hidden="true">
+<defs>
+<linearGradient id="blue"><stop offset="0" stop-color="#2f8bd4"/><stop offset=".28" stop-color="#6fb9ee"/><stop offset=".6" stop-color="#1a74bf"/><stop offset="1" stop-color="#084579"/></linearGradient>
+<linearGradient id="white"><stop offset="0" stop-color="#e3eff9"/><stop offset=".28" stop-color="#fff"/><stop offset=".62" stop-color="#e6f1fa"/><stop offset="1" stop-color="#9dbfdc"/></linearGradient>
+</defs>
+<path transform="translate(26 40) rotate(45 320 320)" d="M200 175a120 120 0 0 1 240 0v290a120 120 0 0 1-240 0z" fill="#04203b" opacity=".38"/>
+<g transform="rotate(45 320 320)">
+<path d="M206 318v144a114 114 0 0 0 228 0V318z" fill="url(#white)"/>
+<path d="M200 322V170a120 120 0 0 1 240 0v152z" fill="url(#blue)"/>
+<path d="M200 322h240v9H200z" fill="#063761" opacity=".55"/>
+<path d="M221 286V172a98 98 0 0 1 22-62" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".75"/>
+<path d="M226 360v92" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+</g>
+</svg>
+</div>
+</section>
+<section class="band field" id="packs">
+<h2>One pocket for every photo</h2>
+<p>A pill means the program named every medicine on the packet. An empty pocket means it found nothing. Each photo has the same pocket in all three packs.</p>
+<div class="tools" role="group" aria-label="Which photos to count">
+<button data-kind="" aria-pressed="true">All 143 photos</button><button data-kind="web" aria-pressed="false">118 web photos</button><button data-kind="phone" aria-pressed="false">25 phone photos</button></div>
+<p class="hint"><span class="with-mouse">Point at a pocket to see its photo, or click it to find it in the table.</span><span class="with-finger">Tap a pocket to see its photo, or use the buttons.</span></p>
+<div class="detail">
+<div id="detail" aria-live="polite"></div>
+<div class="detail-buttons"><button id="previous" type="button" aria-label="Previous photo">‹</button><button id="next" type="button" aria-label="Next photo">›</button><button id="in-table" type="button">Show in table</button></div>
+</div>
+<div class="versions" id="versions"></div>
+<div class="key"><span><i class="mark right"></i>Every medicine right</span><span><i class="mark partial"></i>Some right, none wrong</span><span><i class="mark wrong"></i>A wrong medicine named</span><span><i class="mark"></i>Nothing found</span></div>
+<div class="note"><p><strong>Same accuracy, so what did version 1 change?</strong> Its matching code was rewritten for speed, but the text reading stayed the same. Reading took about 95% of version 0’s time on a small photo and 99% on a large one, so faster matching could make version 1 at most about 1.05 times as fast. This limit is called Amdahl’s law. Version 2 got past it by replacing the text reading. Worked out from <a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-Performance/blob/main/scripts/v0/speed-raw.txt">saved timings</a> of reading and matching, not a direct race between versions 0 and 1.</p></div>
+<div class="note"><p><strong>These figures are provisional.</strong> The correct answers were read from the photos by Claude, an AI model, and no person has checked them yet. A second, blind reading by Claude agreed on the medicines in all 143 photos, but both readings could share a mistake.</p></div>
+</section>
+<section class="band" id="why">
+<h2>It took better text reading and better name matching</h2>
+<p>The program works in two steps. Text reading (OCR) turns the photo into text. Name matching then looks for medicine names in that text. Version 2 changed both. We also tested each change alone.</p>
+<div class="two">
+<div><h3>Photos with every medicine right, of 143</h3>
+<div class="bar"><span>Old reading, old matching (version 1)</span><b>51</b><div><i style="--share:35.7%"></i></div></div>
+<div class="bar"><span>New reading, old matching</span><b>65</b><div><i style="--share:45.5%"></i></div></div>
+<div class="bar"><span>Old reading, new matching</span><b>101</b><div><i style="--share:70.6%"></i></div></div>
+<div class="bar new"><span>New reading, new matching (version 2)</span><b>136</b><div><i style="--share:95.1%"></i></div></div>
+<p class="soft bar-note">Old reading: a program called EasyOCR. New reading: RapidOCR.</p></div>
+<div><h3>What each change did</h3>
+<p><strong>Name matching</strong> used to search about 22,000 US product names. It now searches about 1,900 ingredient names in international spelling, such as paracetamol.</p>
+<p><strong>Text reading</strong> alone helped little. With the old name matching it also named a wrong medicine in 7 photos. With the new name matching, no photo gave a wrong medicine.</p>
+<p><strong>Version 1 was no more accurate than version 0.</strong> Both read photos the same way. Version 1’s changes were elsewhere: rewritten matching code, a new server and new phone apps.</p></div></div>
+<details class="changes" id="changes">
+<summary>What changed in each version <span class="soft">For technical readers</span><svg class="arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 17l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="changes-body">
+<p><strong>Version 1 kept the text reading and nearly the same names, and accuracy stayed at 36%.</strong> Version 2 changed both, along with the matching rules, and it rose to 95%.</p>
+<table>
+<thead><tr><th scope="col"><span class="hidden-text">Part</span></th><th scope="col">Version 0</th><th scope="col">Version 1</th><th scope="col">Version 2</th></tr></thead>
+<tbody>
+<tr><th scope="row">Text reading</th><td data-label="Version 0">EasyOCR</td><td class="same" data-label="Version 1">No change</td><td class="changed" data-label="Version 2">RapidOCR</td></tr>
+<tr><th scope="row">Names searched</th><td data-label="Version 0">About 22,000 US product names</td><td class="same" data-label="Version 1">No change, except 10 names added</td><td class="changed" data-label="Version 2">About 1,900 ingredient names, in international spelling</td></tr>
+<tr><th scope="row">Comparing names</th><td data-label="Version 0">The <code>thefuzz</code> library</td><td class="changed" data-label="Version 1">Own edit distance code, in Python and C</td><td class="changed" data-label="Version 2">The same code, but strengths and extra words are removed first</td></tr>
+<tr><th scope="row">Match needed</th><td data-label="Version 0">Over 85%</td><td class="changed" data-label="Version 1">Over 75%, but a wrong letter counts as one change, not two</td><td class="changed" data-label="Version 2">At least 85%. When two names are close, it answers “Could be X or Y”</td></tr>
+<tr><th scope="row">Server</th><td data-label="Version 0">Django</td><td class="changed" data-label="Version 1">FastAPI</td><td class="same" data-label="Version 2">No change</td></tr>
+<tr><th scope="row">Phone apps</th><td data-label="Version 0">Android, in Java</td><td class="changed" data-label="Version 1">Android in Kotlin, and iPhone in Swift</td><td class="changed" data-label="Version 2">The same apps, with more checks and clearer results</td></tr>
+</tbody>
+</table>
+<p class="soft">The iPhone apps have not been built yet. The matching is explained in full for <a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-v1/blob/main/docs/matching.md">version 1</a> and <a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-v2/blob/main/docs/matching-v2.md">version 2</a>.</p>
+</div>
+</details>
+</section>
+<section class="band deep">
+<h2>Photos taken by hand made the biggest difference</h2>
+<p>Web photos are mostly clean and upright. In the phone photos, the text is often sideways. The name matching is the new one in every bar here, so only the text reading differs.</p>
+<div class="two">
+<div><h3>118 web photos, every medicine right</h3>
+<div class="bar"><span>EasyOCR</span><b>94 (80%)</b><div><i style="--share:79.7%"></i></div></div>
+<div class="bar new"><span>RapidOCR</span><b>112 (95%)</b><div><i style="--share:94.9%"></i></div></div></div>
+<div><h3>25 phone photos, every medicine right</h3>
+<div class="bar"><span>EasyOCR</span><b>7 (28%)</b><div><i style="--share:28%"></i></div></div>
+<div class="bar"><span>EasyOCR, also trying turned text</span><b>18 (72%)</b><div><i style="--share:72%"></i></div></div>
+<div class="bar new"><span>RapidOCR</span><b>24 (96%)</b><div><i style="--share:96%"></i></div></div></div></div>
+</section>
+<section class="band" id="speed">
+<h2>RapidOCR was also faster and used less memory</h2>
+<p>Measured on a laptop with an Intel Core i5-10210U and no graphics card. Times are for reading the text only, as the median of eight photos.</p>
+<div class="two amounts">
+<div><h3>Time to read a large phone photo</h3>
+<div class="bar"><span>EasyOCR</span><b>11.5 sec</b><div><i style="--share:100%"></i></div></div>
+<div class="bar new"><span>RapidOCR</span><b>2.8 sec</b><div><i style="--share:24.3%"></i></div></div>
+<p class="soft">For a small web photo: EasyOCR 1.7 sec, RapidOCR 1.0 sec.</p></div>
+<div><h3>Most memory used</h3>
+<div class="bar"><span>EasyOCR</span><b>4.5 GB</b><div><i style="--share:100%"></i></div></div>
+<div class="bar new"><span>RapidOCR</span><b>0.5 GB</b><div><i style="--share:11.1%"></i></div></div></div></div>
+</section>
+<section class="band field" id="limits">
+<div class="label">
+<h2>What these results do not show</h2>
+<ul>
+<li><h3>It is not safe to rely on</h3>RapidOCR once read “Warfarin 2 mg” as “2 g”. The medicine counted as right, although the strength was wrong by a thousand times. Always read the packet.</li>
+<li><h3>143 photos is a small test</h3>The true share for version 2 on photos like these is likely between 90% and 98%. Some photos show the same product, so the real uncertainty is a little larger.</li>
+<li><h3>The packets are alike</h3>Most are Indian packets with English names. Other countries, languages and designs may give different results.</li>
+<li><h3>RapidOCR may have a small advantage</h3>The new name matching was adjusted on text that RapidOCR had read from other photos. Counting only names read letter for letter, with no name matching, RapidOCR still led: 91% against 63%.</li>
+<li><h3>Two choices came after the results</h3>Different names for the same salt or spelling count as right, for both EasyOCR and RapidOCR. One alias, for dapagliflozin, was added to the name matching. One of version 0’s four wrong photos, english_025, only shows two spellings of cyclosporine.</li>
+<li><h3>Only reading and matching were tested</h3>The label lookup, the web page and the phone apps are not part of these figures. The iPhone app has never been built.</li>
+</ul>
+</div>
+</section>
+<section class="band" id="photos">
+<h2>See the answer for every photo</h2>
+<p>The photos belong to their authors, so only their file names are listed here. Versions 0 and 1 give US product names, which can include a strength or form.</p>
+<div class="tools" role="group" aria-label="Filter the photos"><button data-show="v2" aria-pressed="true">Version 2 not fully right</button><button data-show="wrong" aria-pressed="false">Wrong medicine named</button><button data-show="all" aria-pressed="false">All photos</button><input id="find" type="search" placeholder="Search for a medicine or photo" aria-label="Search for a medicine or photo"></div>
+<p class="soft count" id="count" role="status"></p>
+<div class="rows" tabindex="0" role="region" aria-label="Answers for each photo"><table><thead><tr><th>Photo</th><th>On the packet</th><th>Version 0</th><th>Version 1</th><th>Version 2</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<section class="band field" id="verify">
+<h2>Check it yourself</h2>
+<p>Each step tests more than the one before it.</p>
+<div class="two">
+<div><h3>Count the totals again</h3><p>Needs only Python and Git.</p>
+<div class="terminal" data-name="count the totals again"><div class="terminal-top"><span>Terminal</span></div>
+<pre><span class="command"><b>git</b> clone https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-Performance</span><span class="command"><b>cd</b> MedicineRecognitionSystem-Performance</span><span class="command"><b>python</b> verify.py</span></pre></div>
+<h3>Score the saved text again</h3><p>Runs the name matching of versions 1 and 2 on the text that EasyOCR and RapidOCR saved. Needs Python 3.12 or later and Git LFS.</p>
+<div class="terminal" data-name="score the saved text again"><div class="terminal-top"><span>Terminal</span></div>
+<pre><span class="command"><b>git</b> clone https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-v2</span><span class="command"><b>cd</b> MedicineRecognitionSystem-v2</span><span class="command"><b>pip</b> install -r requirements.txt</span><span class="command"><b>python</b> benchmark/score.py</span></pre></div></div>
+<div><h3>Read the photos again</h3><p>In the same folder, first delete <code>benchmark/ocr/rapidocr.json</code>. Otherwise the saved text is used again. Then download the photos from their sources, read them with RapidOCR and score the new text.</p>
+<div class="terminal" data-name="read the photos again"><div class="terminal-top"><span>Terminal</span></div>
+<pre><span class="command"><b>python</b> tools/fetch_dataset.py</span><span class="command"><b>python</b> benchmark/run_ocr.py rapidocr</span><span class="command"><b>python</b> benchmark/score.py</span></pre></div>
+<p>EasyOCR needs its own setup, described in <code>docs/ocr-engines.md</code>. Times will differ on another computer.</p>
+<h3>Check the answers</h3><p>This is the most useful help. Compare the photos with <a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-v2/blob/main/dataset/labels.csv">labels.csv</a>, and <a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-v2/issues">open an issue</a> if one is wrong.</p></div></div>
+</section>
+<section class="band" id="repos">
+<h2>The repositories</h2>
+<div class="repos">
+<div><h3><a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-v0">MedicineRecognitionSystem-v0</a></h3><p>The first version: Django, EasyOCR and an Android app.</p></div>
+<div><h3><a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-v1">MedicineRecognitionSystem-v1</a></h3><p>The second version: FastAPI, EasyOCR, and apps for Android and iPhone.</p></div>
+<div><h3><a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-v2">MedicineRecognitionSystem-v2</a></h3><p>The third version: RapidOCR and the new name matching. Also has the benchmark, the saved text and the correct answers.</p></div>
+<div><h3><a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-Performance">MedicineRecognitionSystem-Performance</a></h3><p>The results for each photo, how they were measured, and the script that counts them.</p></div>
+<div><h3><a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-Screenshots">MedicineRecognitionSystem-Screenshots</a></h3><p>What the web page and the Android app look like in each version.</p></div>
+</div>
+</section>
+</main>
+<footer class="band deep">
+<div class="closing">
+<div>
+<p class="author">By Manish Majhi</p>
+<p><strong>Not medical advice.</strong> This is a college project. Do not use it to decide whether to take a medicine. Check the packet, and ask a pharmacist or doctor.</p>
+<p class="soft">The code may be downloaded and run for personal, non-commercial use, but not passed on. See the LICENSE file in each code repository. The photos come from the <a href="https://www.kaggle.com/datasets/amirbr/medicine-strip-dataset">Medicine strip dataset</a> (MIT) and <a href="https://www.kaggle.com/datasets/gomathiprabu304/medicine-package-images">Medicine package images</a> (CC BY-SA 4.0).</p>
+</div>
+<svg viewBox="9 9 46 46" aria-hidden="true"><g transform="rotate(45 32 32)"><path d="M20 32V17a12 12 0 0 1 24 0v15z" fill="#4fa3e3"/><path d="M20 32v15a12 12 0 0 0 24 0V32z" fill="#fff"/></g></svg>
+</div>
+</footer>
+<noscript><p class="band">The packs of photos and the table need JavaScript. The same data is in the Performance repository.</p></noscript>
+<script src="js/data.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/photo-grid.js"></script>
+<script src="js/photo-table.js"></script>
+<script src="js/terminal.js"></script>
+<script src="js/menu.js"></script>
+</body>
+</html>

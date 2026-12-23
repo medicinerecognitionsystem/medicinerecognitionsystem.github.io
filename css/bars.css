@@ -1,0 +1,95 @@
+/* Bar charts as capsules. The width of each bar is set in index.html, as --share. */
+
+.bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 6px 14px;
+  margin-bottom: 22px;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.bar b {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* The seam between the two halves is the score. */
+.bar div {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 34px;
+  overflow: hidden;
+  border: 3px solid var(--shell);
+  border-radius: 999px;
+  background: var(--empty);
+}
+
+.bar i {
+  display: block;
+  width: var(--share);
+  height: 100%;
+  border-right: 3px solid var(--shell);
+  background: var(--older);
+}
+
+/* The new reader, or version 2 */
+.bar.new i {
+  background: var(--right);
+}
+
+/* The shine from the logo */
+.bar div::after {
+  position: absolute;
+  top: 5px;
+  left: 14px;
+  width: 26px;
+  height: 4px;
+  border-radius: 9px;
+  background: #fff;
+  opacity: 0.6;
+  content: "";
+}
+
+/* Seconds and memory have no whole to fill, so the capsule itself is long or short. */
+.amounts .bar div {
+  overflow: visible;
+  border: 0;
+}
+
+.amounts .bar i {
+  border: 3px solid var(--shell);
+  /* Cut straight, so that the end marks the amount exactly */
+  border-radius: 999px 0 0 999px;
+  border-right: 0;
+  position: relative;
+}
+
+/* A line across the end, taller than the bar, like the mark on a ruler */
+.amounts .bar i::after {
+  position: absolute;
+  top: -11px;
+  right: 0;
+  bottom: -11px;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--shell);
+  content: "";
+}
+
+/* Room for the line below the number */
+.amounts .bar {
+  row-gap: 14px;
+  margin-bottom: 30px;
+}
+
+.amounts .bar div::after {
+  display: none;
+}
+
+.bar-note {
+  font-size: 15px;
+}

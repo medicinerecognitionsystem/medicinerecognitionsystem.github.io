@@ -1,0 +1,101 @@
+/* Full-width bands, and the columns inside a band. */
+
+.band {
+  padding: clamp(56px, 8vw, 112px) max(5vw, 18px);
+}
+
+.band > * {
+  max-width: 1160px;
+  margin-inline: auto;
+}
+
+.band > p {
+  max-width: 62ch;
+  /* Lines up with the wider blocks around it. */
+  margin-inline: max(0px, (100% - 1160px) / 2);
+  font-size: 18px;
+}
+
+.field {
+  background: var(--field);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block: 28px 24px;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 44px clamp(40px, 7vw, 96px);
+  margin-top: 40px;
+}
+
+/* The repositories, as a ruled list */
+.repos {
+  margin-top: 32px;
+  border-top: 3px solid var(--shell);
+}
+
+.repos div {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 4px 40px;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.repos h3,
+.repos p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The names are long, so they need the full width before other columns do. */
+@media (max-width: 860px) {
+  .repos div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+footer.band {
+  padding-block: clamp(48px, 6vw, 80px);
+}
+
+footer p {
+  max-width: 62ch;
+  font-size: 16px;
+}
+
+footer .author {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* The text, with a faded capsule beside it */
+.closing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 32px 64px;
+}
+
+.closing svg {
+  width: clamp(150px, 19vw, 230px);
+  margin-inline-end: 12px;
+  opacity: 0.35;
+}
+
+@media (max-width: 640px) {
+  .closing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .closing svg {
+    justify-self: end;
+  }
+}
