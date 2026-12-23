@@ -10,6 +10,7 @@ https://medicinerecognitionsystem.github.io
 | `css/layout.css` | Bands and columns |
 | `css/hero.css` | The bar with the section links, and the opening with the large capsule |
 | `css/photo-grid.css`, `js/photo-grid.js` | The blister packs: one pocket for each photo and version |
+| `css/slider.css`, `js/slider.js` | Rows that slide sideways on phones, with a faded edge |
 | `css/bars.css` | The bar charts, drawn as capsules |
 | `css/changes.css` | The table of what changed in each version, which opens on click |
 | `css/label.css` | The limits, set like the label on a medicine box |

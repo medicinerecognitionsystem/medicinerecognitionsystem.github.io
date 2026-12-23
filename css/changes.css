@@ -23,6 +23,7 @@
   font-size: 18px;
   font-weight: 700;
   line-height: 1.3;
+  text-wrap: balance;
   list-style: none;
   cursor: pointer;
 }
