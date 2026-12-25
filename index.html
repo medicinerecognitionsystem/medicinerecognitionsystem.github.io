@@ -144,7 +144,7 @@
 <div><h3>What each change did</h3>
 <p><strong>Name matching</strong> used to search about 22,000 US product names. It now searches about 1,900 ingredient names in international spelling, such as paracetamol.</p>
 <p><strong>Text reading</strong> alone helped little. With the old name matching it also named a wrong medicine in 7 photos. With the new name matching, no photo gave a wrong medicine.</p>
-<p><strong>Version 1 was no more accurate than version 0.</strong> Both read photos the same way. Version 1’s changes were elsewhere: rewritten matching code, a new server and new phone apps.</p></div></div>
+<p><strong>Version 1 was no more accurate than version 0.</strong> Both read photos the same way. Version 1’s changes were elsewhere: rewritten matching code and a new server.</p></div></div>
 <details class="changes" id="changes">
 <summary>What changed in each version <span class="soft">For technical readers</span><svg class="arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 17l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <div class="changes-body">
@@ -157,10 +157,10 @@
 <tr><th scope="row">Comparing names</th><td data-label="Version 0">The <code>thefuzz</code> library</td><td class="changed" data-label="Version 1">Own edit distance code, in Python and C</td><td class="changed" data-label="Version 2">The same code, but strengths and extra words are removed first</td></tr>
 <tr><th scope="row">Match needed</th><td data-label="Version 0">Over 85%</td><td class="changed" data-label="Version 1">Over 75%, but a wrong letter counts as one change, not two</td><td class="changed" data-label="Version 2">At least 85%. When two names are close, it answers “Could be X or Y”</td></tr>
 <tr><th scope="row">Server</th><td data-label="Version 0">Django</td><td class="changed" data-label="Version 1">FastAPI</td><td class="same" data-label="Version 2">No change</td></tr>
-<tr><th scope="row">Phone apps</th><td data-label="Version 0">Android, in Java</td><td class="changed" data-label="Version 1">Android in Kotlin, and iPhone in Swift</td><td class="changed" data-label="Version 2">The same apps, with more checks and clearer results</td></tr>
+<tr><th scope="row">Phone apps</th><td data-label="Version 0">Android, in Java</td><td class="same" data-label="Version 1">No change</td><td class="changed" data-label="Version 2">New apps with more checks and clearer results: Android in Kotlin, and iPhone in Swift</td></tr>
 </tbody>
 </table>
-<p class="soft">The iPhone apps have not been built yet. The matching is explained in full for <a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-v1/blob/main/docs/matching.md">version 1</a> and <a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-v2/blob/main/docs/matching-v2.md">version 2</a>.</p>
+<p class="soft">The iPhone app has not been built yet. The matching is explained in full for <a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-v1/blob/main/docs/matching.md">version 1</a> and <a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-v2/blob/main/docs/matching-v2.md">version 2</a>.</p>
 </div>
 </details>
 </section>
@@ -228,7 +228,7 @@
 <h2>The repositories</h2>
 <div class="repos">
 <div><h3><a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-v0">MedicineRecognitionSystem-v0</a></h3><p>The first version: Django, EasyOCR and an Android app.</p></div>
-<div><h3><a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-v1">MedicineRecognitionSystem-v1</a></h3><p>The second version: FastAPI, EasyOCR, and apps for Android and iPhone.</p></div>
+<div><h3><a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-v1">MedicineRecognitionSystem-v1</a></h3><p>The second version: FastAPI and EasyOCR, with the web page and Android app of version 0.</p></div>
 <div><h3><a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-v2">MedicineRecognitionSystem-v2</a></h3><p>The third version: RapidOCR and the new name matching. Also has the benchmark, the saved text and the correct answers.</p></div>
 <div><h3><a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-Performance">MedicineRecognitionSystem-Performance</a></h3><p>The results for each photo, how they were measured, and the script that counts them.</p></div>
 <div><h3><a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-Screenshots">MedicineRecognitionSystem-Screenshots</a></h3><p>What the web page and the Android app look like in each version.</p></div>
