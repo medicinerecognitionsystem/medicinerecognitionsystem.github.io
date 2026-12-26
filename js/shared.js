@@ -14,7 +14,7 @@ const VERSIONS = [
     id: "v1",
     name: "Version 1",
     how: "EasyOCR, second name matching",
-    speed: "At most about 1.05× as fast as version 0",
+    speed: "Up to about 1.05× as fast as version 0",
   },
   {
     id: "v2",
@@ -25,7 +25,7 @@ const VERSIONS = [
   {
     id: "v3",
     name: "Version 3",
-    how: "RapidOCR and the matching of version 2, in C++",
+    how: "Version 2 rewritten in C++",
     speed: "Not measurably faster than version 2",
   },
 ];
