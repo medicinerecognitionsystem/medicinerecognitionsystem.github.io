@@ -1,0 +1,527 @@
+% Build with:  latexmk -pdf medicine-label-recognition.tex
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+\captionsetup{font=small,labelfont=bf}
+\linespread{1.15}
+\definecolor{capsule}{HTML}{0B5FA5}
+\definecolor{pale}{HTML}{9FD0F5}
+
+\hypersetup{
+  pdftitle={Medicine Label Recognition from Photographs Using CPU-Friendly OCR: A Comparison of EasyOCR and RapidOCR},
+  pdfauthor={Manish Majhi}
+}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{4cm}
+{\LARGE\bfseries Medicine Label Recognition from Photographs Using CPU-Friendly OCR\par}
+\vspace{0.6cm}
+{\Large A Comparison of EasyOCR and RapidOCR\par}
+\vspace{2.5cm}
+{\large Manish Majhi\par}
+% Add the college, department, degree and supervisor here if they are needed:
+% \vspace{0.5cm}{\large Department, College\par}
+% \vspace{0.5cm}{\large Supervisor: Name\par}
+\vfill
+{\large College project report\par}
+\vspace{0.3cm}
+{\large December 2026\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+
+\begin{abstract}
+\noindent
+Medicine packets carry the name of the drug in small print, often on shiny foil and next to a
+much larger brand name. This report describes a system that takes a photograph of a packet, reads
+the text, finds the medicine and shows what it is for and who should avoid it. The system had to
+run on an ordinary laptop with no graphics card, so the choice of text reader mattered a great deal.
+We compared two free OCR engines, EasyOCR and RapidOCR, on 143 photographs that had been kept
+aside while the name matching was written. Using the same matching for both, EasyOCR led to a fully
+correct answer on 101 photographs (71\%) and RapidOCR on 136 (95\%). On large phone photographs
+RapidOCR needed 2.8 seconds and at most 0.5\,GB of memory. EasyOCR needed 11.5 seconds and
+4.5\,GB. A later version of the system runs the RapidOCR models on an Android phone and shows a
+name about six seconds after the photograph is taken. The correct answers used for scoring were
+read from the photographs by an AI model and still need to be checked by a person, so the accuracy
+figures are provisional.
+\end{abstract}
+
+\newpage
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+
+\section{Introduction}
+
+People often end up with a strip of tablets and no box or leaflet. The strip usually has the name
+printed on it, but the print is small, the foil reflects light, and the generic name may be hard to
+tell from the brand. Someone who does find the name still has to look up what the medicine does.
+
+The Medicine Recognition System does this from a photograph. It reads the text on the packet with
+optical character recognition (OCR), searches that text for the name of a medicine, and fetches the
+purpose and warnings from openFDA, a public service of the US Food and Drug
+Administration~\cite{openfda}.
+
+The project was built over four versions, numbered 0 to 3. The first two used EasyOCR. They were
+slow on large photographs and missed the medicine on most packets, which raised the question this
+report tries to answer: how much of that was the fault of the OCR engine, and would another engine
+that also runs on a plain processor do better?
+
+\subsection{Objectives}
+
+\begin{enumerate}
+  \item Build a system that names the medicine on a photographed packet and shows its purpose and
+        warnings.
+  \item Compare EasyOCR and RapidOCR on the same photographs for accuracy, speed and memory, on a
+        computer without a graphics card.
+  \item Measure how much the name matching contributes, separately from the OCR engine.
+  \item Find out whether the better engine is light enough to run on a phone.
+\end{enumerate}
+
+\subsection{Scope}
+
+The system looks for generic names, and a few brand names, printed in Latin letters. It does not
+identify loose tablets by shape or colour. The accuracy tests cover reading the packet and naming
+the medicine. They leave out the openFDA lookup and the design of the web page and apps.
+
+\section{Background}
+
+\subsection{Reading text in photographs}
+
+Modern OCR engines usually work in two steps. A detection model marks where the text is, and a
+recognition model turns each marked area into characters. Photographs of objects are harder than
+scanned pages because the text may be curved, tilted, badly lit or printed over a pattern.
+
+\textbf{EasyOCR}~\cite{easyocr} is a Python library built on PyTorch. It finds text with
+CRAFT~\cite{craft}, which looks for single characters and the links between them. Its recognition
+model follows the CRNN design~\cite{crnn}, where a convolutional network extracts features and a
+recurrent network reads them as a sequence.
+
+\textbf{RapidOCR}~\cite{rapidocr} packages the models of the PaddleOCR project so that they run on
+ONNX Runtime, without the PaddlePaddle framework. The PP-OCR family was designed from the start to
+be small~\cite{ppocr}. Version 3.10 of RapidOCR comes with the ``small'' models of
+PP-OCRv6~\cite{ppocrv6}.
+
+In this report, ``CPU-friendly'' means that an engine can be used in practice on a normal processor.
+Both engines run without a graphics card. Section~\ref{sec:speed} shows what that costs in time and
+memory.
+
+\subsection{Matching misread names}
+
+OCR makes small mistakes, such as reading \emph{Ibuprofen} as \emph{lbuprofen}. The usual remedy is
+to accept a name that is close enough. Closeness here is based on the Levenshtein
+distance~\cite{levenshtein}, the number of single letters that must be inserted, deleted or replaced
+to turn one word into another. Medicine names make this risky, because some different medicines have
+similar names. Omeprazole and esomeprazole are 83\% alike.
+
+\section{The system}
+
+\subsection{How a photograph is processed}
+
+Figure~\ref{fig:pipeline} shows the steps. The server checks that the uploaded file really is an
+image, reads its text, and passes the lines to the name matching. If a medicine is found, the
+server asks openFDA for its label. The web page shows the result and can read it aloud.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  stage/.style={draw=capsule,thick,rounded corners=4pt,align=center,minimum height=1.3cm,
+               text width=2.35cm,font=\small},
+  >=Stealth,node distance=0.55cm]
+  \node[stage] (photo) {Photograph};
+  \node[stage,right=of photo] (ocr) {Read the text (OCR)};
+  \node[stage,right=of ocr] (match) {Find medicine names};
+  \node[stage,right=of match] (fda) {Look up openFDA};
+  \node[stage,right=of fda] (show) {Purpose and warnings};
+  \draw[->,thick] (photo) -- (ocr);
+  \draw[->,thick] (ocr) -- (match);
+  \draw[->,thick] (match) -- (fda);
+  \draw[->,thick] (fda) -- (show);
+\end{tikzpicture}
+\caption{From photograph to result.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{The four versions}
+
+Table~\ref{tab:versions} lists the main parts of each version. Version~1 moved the server from
+Django to FastAPI and replaced the \texttt{thefuzz} matching library with our own Levenshtein code
+in Python and C. Its web page and Android app are those of version~0. Version~2 brought in RapidOCR,
+new matching, a new web page called RxIntel and new phone apps called SwetSandhya. Version~3 is a
+rewrite of version~2 in C++, made so that the whole process could run on a phone.
+
+\begin{table}[ht]
+\centering\small
+\caption{Main parts of each version.}
+\label{tab:versions}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3cm}>{\raggedright\arraybackslash}p{3.5cm}@{}}
+\toprule
+ & Version 0 & Version 1 & Version 2 & Version 3 \\
+\midrule
+Server & Django & FastAPI & FastAPI & Crow (C++), for the web page only \\
+OCR & EasyOCR & EasyOCR & RapidOCR & RapidOCR models, run from C++ \\
+Names searched & About 22,000 US products & About 22,000 US products & About 1,900 ingredients
+  & About 1,900 ingredients \\
+Match needed & Over 85\% & Over 75\% & At least 85\% & At least 85\% \\
+Phone app & Android & Android & Android, iPhone & Android, iPhone \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The percentages in the table are not on one scale. The library in version~0 counts a wrong letter as
+two changes and the code in version~1 counts it as one. The iPhone apps have been written but never
+compiled, so nothing in this report depends on them.
+
+\begin{figure}[ht]
+\centering
+\setlength{\fboxsep}{0pt}\fcolorbox{gray!50}{white}{\includegraphics[width=0.86\textwidth]{web-result.png}}
+\caption{The web page of version 2 after reading a strip that contains two medicines. The packet
+photograph comes from the public datasets listed in Section~\ref{sec:photos}.}
+\label{fig:web}
+\end{figure}
+
+\subsection{Name matching}
+\label{sec:matching}
+
+Versions 0 and 1 compare each line of text with US product names, many of which contain a strength.
+That caused two kinds of error. A packet of ibuprofen 400\,mg could be answered with ``ibuprofen
+200\,mg'', since the two differ by one character. Names used outside the United States, such as
+paracetamol, were often not found at all.
+
+The matching written for version~2 first removes strengths, dosage forms and marks such as ``IP''.
+What remains is compared with about 1,900 ingredient names in international spelling. A name is
+accepted at 85\% similarity or more, and names shorter than six letters must match exactly. If two
+medicines are almost equally close, the system answers ``Could be X or Y'' and asks the user to
+check the packet. Colouring agents such as titanium dioxide are ignored.
+
+The 85\% limit was chosen on 148 other photographs, before the comparison photographs were scored
+(Table~\ref{tab:threshold}). Lower limits let in wrong medicines. At 90\% the system began to lose
+names with a single misread letter. The results at 80\% and 85\% were equal, and the stricter value
+was kept.
+
+\begin{table}[ht]
+\centering\small
+\caption{Choosing the match limit on 148 photographs, using text read by RapidOCR.}
+\label{tab:threshold}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Limit & Right & Partly right & Wrong & Nothing found \\
+\midrule
+70\% & 121 & 3 & 17 & 7 \\
+75\% & 129 & 3 & 7 & 9 \\
+80\% & 135 & 2 & 1 & 10 \\
+85\% & 135 & 2 & 1 & 10 \\
+90\% & 131 & 4 & 1 & 12 \\
+95\% & 123 & 5 & 1 & 19 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Method}
+
+\subsection{Photographs}
+\label{sec:photos}
+
+The comparison uses 143 photographs of packets with English names. Of these, 118 are web pictures
+from the Medicine strip dataset~\cite{stripdata}, mostly clean and upright. The other 25 were taken
+by hand and come from the Medicine package images dataset~\cite{packagedata}. Many of those are
+sideways. None of the 143 was looked at while the matching was being written.
+
+A further 38 photographs show no readable name, mostly the pill side of a strip. They were used to
+see whether the system invents a medicine when there is none to find.
+
+\subsection{Correct answers}
+\label{sec:truth}
+
+Each photograph needs a list of the medicines printed on the packet. Claude, an AI model, prepared
+this list by reading the photographs. A second reading, made by the same model without seeing the
+first, gave the same medicines for all 143. This shows that the readings are consistent, but both
+could share a mistake. No person has checked the list yet.
+
+\subsection{Scoring}
+
+A photograph counts as \emph{right} only if every medicine on the packet was named and nothing else
+was. It is \emph{partly right} if some were named and none was wrong. The remaining outcomes are a
+wrong medicine and nothing found. Different names for the same salt or spelling, such as sulphate
+and sulfate, count as the same medicine. That rule was settled after seeing the results and applied
+to both engines.
+
+We also counted how many printed names appear letter for letter in the text from each engine. This
+second measure does not involve the matching at all.
+
+\subsection{Test computer}
+
+The engines were timed on a laptop with an Intel Core i5-10210U processor (4 cores) and 20\,GB of
+memory. No graphics card was used. Each engine ran alone, with its default models and settings:
+EasyOCR 1.7.2, and RapidOCR 3.10 with the PP-OCRv6 small models. Times are medians over eight
+photographs and cover the reading of text only.
+
+\section{Results}
+
+\subsection{Accuracy of the two engines}
+
+With the version~2 matching applied to the text from both engines, RapidOCR gave a fully correct
+answer on 136 photographs and EasyOCR on 101 (Table~\ref{tab:engines}). RapidOCR was right on 36
+photographs where EasyOCR was not, and the reverse happened once. A difference that lopsided is
+very unlikely to be chance (sign test, $p < 0.00001$). Neither engine led to a wrong medicine, and
+neither produced a name for the 38 photographs without one.
+
+\begin{table}[ht]
+\centering\small
+\caption{The two engines on the 143 photographs, with the same name matching.}
+\label{tab:engines}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & EasyOCR & RapidOCR \\
+\midrule
+Every medicine right & 101 (71\%) & 136 (95\%) \\
+95\% confidence interval & 63 to 77\% & 90 to 98\% \\
+Partly right & 1 & 1 \\
+Wrong medicine named & 0 & 0 \\
+Nothing found & 41 & 6 \\
+\midrule
+Ingredient names read letter for letter, of 164 & 103 (63\%) & 150 (91\%) \\
+Brand names read letter for letter, of 124 & 91 (73\%) & 118 (95\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Most of the gap comes from the photographs taken by hand (Figure~\ref{fig:kinds}). EasyOCR got 80\%
+of the web pictures right and 28\% of the phone photographs. Sideways text was the main reason. When
+EasyOCR was also told to try the text turned by 90, 180 and 270 degrees, its score on the phone
+photographs rose from 7 to 18 of 25. The same setting lowered its score on the web pictures from 94
+to 90 and took more than twice as long. RapidOCR scored about the same on both kinds.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,width=0.82\textwidth,height=6.6cm,bar width=26pt,
+  ymin=0,ymax=112,ylabel={Every medicine right (\%)},
+  symbolic x coords={web,phone},xtick=data,
+  xticklabels={{118 web pictures},{25 phone photographs}},
+  enlarge x limits=0.5,axis lines*=left,ymajorgrids,grid style={gray!25},
+  nodes near coords,nodes near coords style={font=\small,text=black},
+  legend style={at={(0.5,-0.18)},anchor=north,legend columns=3,draw=none,font=\small,
+                /tikz/every even column/.append style={column sep=8pt}},
+  legend image code/.code={\draw[#1,draw=none] (0cm,-0.1cm) rectangle (0.3cm,0.15cm);}]
+\addplot[fill=pale,draw=none] coordinates {(web,80) (phone,28)};
+\addplot[fill=gray!55,draw=none] coordinates {(web,76) (phone,72)};
+\addplot[fill=capsule,draw=none] coordinates {(web,95) (phone,96)};
+\legend{EasyOCR,EasyOCR with rotation,RapidOCR}
+\end{axis}
+\end{tikzpicture}
+\caption{Accuracy by kind of photograph, all with the version 2 matching.}
+\label{fig:kinds}
+\end{figure}
+
+\subsection{Speed and memory}
+\label{sec:speed}
+
+\begin{table}[ht]
+\centering\small
+\caption{Cost of reading one photograph on the laptop processor.}
+\label{tab:speed}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & EasyOCR & RapidOCR \\
+\midrule
+Small web picture, about 500 pixels & 1.7 s & 1.0 s \\
+Large phone photograph, up to 2000 pixels & 11.5 s & 2.8 s \\
+Peak memory, small pictures & 1.1 GB & 0.3 GB \\
+Peak memory, large photographs & 4.5 GB & 0.5 GB \\
+Size of the model files & 98 MB & 32 MB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On small pictures the engines are close enough that a user would hardly notice
+(Table~\ref{tab:speed}). Large photographs separate them. EasyOCR took about four times as long as
+RapidOCR and used nine times the memory, which is a heavy load for an ordinary laptop.
+
+\subsection{Effect of the name matching}
+
+Version~2 changed the engine and the matching together, so each combination was scored separately
+(Table~\ref{tab:both}). New matching on its own doubled the EasyOCR score. RapidOCR with the old
+matching gained much less and named a wrong medicine on seven photographs. Reading more text gave
+the old matching more chances to pick a false name.
+
+\begin{table}[ht]
+\centering\small
+\caption{Every combination of engine and matching, on the 143 photographs.}
+\label{tab:both}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Engine & Matching & Every medicine right & Wrong medicine named \\
+\midrule
+EasyOCR & Version 1 & 51 (36\%) & 3 \\
+RapidOCR & Version 1 & 65 (45\%) & 7 \\
+EasyOCR & Version 2 & 101 (71\%) & 0 \\
+RapidOCR & Version 2 & 136 (95\%) & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Version~0 also scored 51. It named a wrong medicine on four photographs, though one of the four is
+only another spelling of cyclosporine.
+
+\subsection{Running on a phone}
+
+Version~3 gives the same answers as version~2 on all 143 photographs when it reads them in full size.
+Its Android app (Figure~\ref{fig:app}) reads the photograph on the phone. It uses the internet only to
+look the medicine up in RxNav and openFDA, two US government services.
+
+Reading had to be made cheaper for this. The app shrinks each photograph to 1000 pixels on its longer
+side and starts with the 12 largest lines, where the name usually is. If they contain a medicine, the
+rest of the packet is read with the smaller ``tiny'' model of PP-OCRv6. If nothing is found, the
+photograph is read again in full size. With shrunken photographs the
+score was 135 of 143, with no wrong medicine. That score was measured on the laptop before the tiny
+model was added. Saved text from both models gives the same names, but the final combination has not
+had a full test of its own.
+
+On an OPPO A5 Pro, a budget phone, the name first took 12.9 seconds to appear. Much of the delay had
+nothing to do with OCR: the live camera picture and the scanning animation were keeping the processor
+busy. Stopping the camera during reading and slowing the animation brought the median down to
+6.0 seconds. A real strip of ibuprofen and paracetamol, scanned four times, took a median of
+5.6 seconds.
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}[t]{0.36\textwidth}
+  \centering\includegraphics[width=0.86\textwidth]{app-camera.png}
+  \caption{Taking the photograph}
+\end{subfigure}
+\hspace{0.8cm}
+\begin{subfigure}[t]{0.36\textwidth}
+  \centering\includegraphics[width=0.86\textwidth]{app-result.png}
+  \caption{The result}
+\end{subfigure}
+\caption{The Android app of version 3.}
+\label{fig:app}
+\end{figure}
+
+\section{Discussion}
+
+For this task RapidOCR is the better choice on every measure we took. The letter-for-letter counts
+matter here, because the version~2 matching was adjusted on text that RapidOCR had read and might
+favour it. Those counts use no matching, and RapidOCR still leads by 91\% to 63\% on ingredient
+names.
+
+EasyOCR remains usable for clean, upright pictures. A system that receives photographs from phones
+cannot count on that. People turn a strip whichever way is convenient, and the text ends up sideways.
+
+The matching deserved as much attention as the engine. Versions 0 and 1 searched a long list
+of products that did not suit the packets, and a better engine alone would have left the system wrong
+or silent on more than half of the photographs.
+
+Strengths turned out to be unsafe to report. RapidOCR once read ``Warfarin 2\,mg'' as ``2\,g'', and
+nothing in the output hinted at a problem. Versions 2 and 3 therefore leave the strength out and rely
+on the user to read it from the packet.
+
+RapidOCR missed seven photographs. On five of them, the packet named a single medicine and the system
+found nothing. One packet with three medicines also gave no result, and on another paracetamol was
+missed beside meloxicam. Finding nothing is an inconvenience. Naming the wrong medicine could do
+harm, so the matching was set to prefer silence.
+
+\subsection{Limitations}
+
+\begin{itemize}
+  \item The correct answers have not been checked by a person (Section~\ref{sec:truth}).
+  \item The set is small, and some photographs show the same product. The true uncertainty is
+        somewhat wider than the confidence intervals suggest.
+  \item Most packets are Indian. Results may differ for other countries, and only Latin letters are
+        read.
+  \item One alias, for dapagliflozin, was added to the matching after the results were seen.
+  \item Speed was measured on one laptop and one phone. The app has been tried on a single real
+        packet, which says nothing about its accuracy.
+  \item The label text comes from US products and may not agree with the packet in the user's hand.
+\end{itemize}
+
+The system is a college project and should not be used to decide whether to take a medicine.
+
+\section{Conclusion and future work}
+
+RapidOCR read medicine packets more accurately than EasyOCR on an ordinary processor, in less time and
+with far less memory. Together with matching built around ingredient names, it raised the share of
+fully correct answers from 36\% in the first two versions to 95\%. It is also light enough to run on a
+budget phone.
+
+The first thing to do next is to have a person check the correct answers. After that, the phone app
+needs a proper accuracy test with new photographs of real packets, including medicines with similar
+names. Packets from more countries and a working iPhone app would follow.
+
+\section*{Use of AI tools}
+\addcontentsline{toc}{section}{Use of AI tools}
+
+Claude, an AI model made by Anthropic, helped to write the program code and to draft this report. It
+also prepared the correct answers described in Section~\ref{sec:truth}.
+
+\section*{Code and data}
+\addcontentsline{toc}{section}{Code and data}
+
+The code, the text read by both engines and the answer for every photograph are available at
+\url{https://github.com/medicinerecognitionsystem}. The results can be explored at
+\url{https://medicinerecognitionsystem.github.io}.
+
+% References follow the IEEE style, numbered in the order they are first cited.
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+\small
+\raggedright
+
+\bibitem{openfda} T. A. Kass-Hout \emph{et al.}, ``OpenFDA: An innovative platform providing access to
+a wealth of FDA's publicly available data,'' \emph{J. Amer. Med. Inform. Assoc.}, vol. 23, no. 3,
+pp. 596--600, May 2016, doi: \href{https://doi.org/10.1093/jamia/ocv153}{10.1093/jamia/ocv153}.
+
+\bibitem{easyocr} Jaided AI. \emph{EasyOCR}, version 1.7.2. Accessed: Dec. 26, 2026. [Online].
+Available: \url{https://github.com/JaidedAI/EasyOCR}
+
+\bibitem{craft} Y. Baek, B. Lee, D. Han, S. Yun, and H. Lee, ``Character region awareness for text
+detection,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, Jun. 2019,
+pp. 9357--9366, doi: \href{https://doi.org/10.1109/CVPR.2019.00959}{10.1109/CVPR.2019.00959}.
+
+\bibitem{crnn} B. Shi, X. Bai, and C. Yao, ``An end-to-end trainable neural network for image-based
+sequence recognition and its application to scene text recognition,'' \emph{IEEE Trans. Pattern Anal.
+Mach. Intell.}, vol. 39, no. 11, pp. 2298--2304, Nov. 2017, doi:
+\href{https://doi.org/10.1109/TPAMI.2016.2646371}{10.1109/TPAMI.2016.2646371}.
+
+\bibitem{rapidocr} RapidAI. \emph{RapidOCR}, version 3.10. Accessed: Dec. 26, 2026. [Online].
+Available: \url{https://github.com/RapidAI/RapidOCR}
+
+\bibitem{ppocr} Y. Du \emph{et al.}, ``PP-OCR: A practical ultra lightweight OCR system,'' 2020,
+\emph{arXiv:2009.09941}. [Online]. Available: \url{https://arxiv.org/abs/2009.09941}
+
+\bibitem{ppocrv6} Y. Zhang \emph{et al.}, ``PP-OCRv6: From 1.5M to 34.5M parameters, surpassing
+billion-scale VLMs on OCR tasks,'' 2026, \emph{arXiv:2606.13108}. [Online]. Available:
+\url{https://arxiv.org/abs/2606.13108}
+
+\bibitem{levenshtein} V. I. Levenshtein, ``Binary codes capable of correcting deletions, insertions,
+and reversals,'' \emph{Sov. Phys. Dokl.}, vol. 10, no. 8, pp. 707--710, Feb. 1966.
+
+\bibitem{stripdata} \emph{Medicine Strip Dataset}, Kaggle. Accessed: Dec. 26, 2026. [Online].
+Available: \url{https://www.kaggle.com/datasets/amirbr/medicine-strip-dataset}
+
+\bibitem{packagedata} \emph{Medicine Package Images}, Kaggle. Accessed: Dec. 26, 2026. [Online].
+Available: \url{https://www.kaggle.com/datasets/gomathiprabu304/medicine-package-images}
+
+\end{thebibliography}
+
+\end{document}

@@ -22,9 +22,12 @@ https://medicinerecognitionsystem.github.io
 | `js/shared.js` | What the scripts share |
 | `js/data.js` | The answer of each version for each of the 143 photos |
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | The capsule icon, drawn for this project |
+| `report/medicine-label-recognition.pdf` | The report, opened by the download button |
+| `report/medicine-label-recognition.tex`, `report/figures/` | The LaTeX source of the report and its pictures |
 | `build_data.py` | Writes `js/data.js` from the [Performance](https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-Performance) repository |
 
 To see the page before publishing it, open `index.html` in a browser.
 
 The figures in the text of `index.html` are typed in. If the results change, run `build_data.py`
-and correct the text as well.
+and correct the text and the report as well. To build the report, run
+`latexmk -pdf medicine-label-recognition.tex` in `report`, then delete the extra files it leaves.
