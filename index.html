@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Medicine Recognition System">
 <meta property="og:title" content="Reading medicine packets: from 36% right to 95%">
-<meta property="og:description" content="Three versions of a program that reads medicine packets, compared on the same 143 photos.">
+<meta property="og:description" content="Four versions of a program that reads medicine packets, compared on the same 143 photos.">
 <meta property="og:url" content="https://medicinerecognitionsystem.github.io/">
 <meta property="og:image" content="https://medicinerecognitionsystem.github.io/share.png">
 <meta property="og:image:width" content="1200">
@@ -91,14 +91,14 @@
 </head>
 <body>
 <header>
-<nav aria-label="Sections"><b>Medicine Recognition System</b><div class="links slider"><a href="#packs">Results</a><a href="#why">Why it improved</a><a href="#speed">Speed</a><a href="#limits">Limits</a><a href="#photos">Every photo</a><a href="#verify">Check it yourself</a><a href="#repos">Code</a></div></nav>
+<nav aria-label="Sections"><b>Medicine Recognition System</b><div class="links slider"><a href="#packs">Results</a><a href="#why">Why it improved</a><a href="#speed">Speed</a><a href="#version3">Version 3</a><a href="#limits">Limits</a><a href="#photos">Every photo</a><a href="#verify">Check it yourself</a><a href="#repos">Code</a></div></nav>
 </header>
 <main>
 <section class="band deep hero">
 <div class="opening">
 <div>
 <h1>Reading medicine packets: from 36% right to 95%</h1>
-<p>We built three versions of a program that reads a photo of a medicine packet and names the medicine. All three were tested on the same 143 photos.</p>
+<p>We built four versions of a program that reads a photo of a medicine packet and names the medicine. All four were tested on the same 143 photos.</p>
 </div>
 <svg class="capsule" viewBox="84 84 512 512" aria-hidden="true">
 <defs>
@@ -118,7 +118,7 @@
 </section>
 <section class="band field" id="packs">
 <h2>One pocket for every photo</h2>
-<p>A pill means the program named every medicine on the packet. An empty pocket means it found nothing. Each photo has the same pocket in all three packs.</p>
+<p>A pill means the program named every medicine on the packet. An empty pocket means it found nothing. Each photo has the same pocket in all four packs.</p>
 <div class="tools" role="group" aria-label="Which photos to count"><div class="chips slider">
 <button data-kind="" aria-pressed="true">All 143 photos</button><button data-kind="web" aria-pressed="false">118 web photos</button><button data-kind="phone" aria-pressed="false">25 phone photos</button></div></div>
 <p class="hint"><span class="with-mouse">Point at a pocket to see its photo, or click it to find it in the table.</span><span class="with-finger">Tap a pocket to see its photo, or use the buttons.</span></p>
@@ -129,6 +129,7 @@
 <div class="versions" id="versions"></div>
 <div class="key"><span><i class="mark right"></i>Every medicine right</span><span><i class="mark partial"></i>Some right, none wrong</span><span><i class="mark wrong"></i>A wrong medicine named</span><span><i class="mark"></i>Nothing found</span></div>
 <div class="note"><p><strong>Same accuracy, so what did version 1 change?</strong> Its matching code was rewritten for speed, but the text reading stayed the same. Reading took about 95% of version 0’s time on a small photo and 99% on a large one, so faster matching could make version 1 at most about 1.05 times as fast. This limit is called Amdahl’s law. Version 2 got past it by replacing the text reading. Worked out from <a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-Performance/blob/main/scripts/v0/speed-raw.txt">saved timings</a> of reading and matching, not a direct race between versions 0 and 1.</p></div>
+<div class="note"><p><strong>Version 3 is an experiment.</strong> It takes the same steps as version 2, rewritten in C++, so the same answers were the aim. The pack shows its web page. Its Android app works without our server and has <a href="#version3">its own figures</a>.</p></div>
 <div class="note"><p><strong>These figures are provisional.</strong> The correct answers were read from the photos by Claude, an AI model, and no person has checked them yet. A second, blind reading by Claude agreed on the medicines in all 143 photos, but both readings could share a mistake.</p></div>
 </section>
 <section class="band" id="why">
@@ -148,19 +149,19 @@
 <details class="changes" id="changes">
 <summary>What changed in each version <span class="soft">For technical readers</span><svg class="arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 17l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <div class="changes-body">
-<p><strong>Version 1 kept the text reading and nearly the same names, and accuracy stayed at 36%.</strong> Version 2 changed both, along with the matching rules, and it rose to 95%.</p>
+<p><strong>Version 1 kept the text reading and nearly the same names, and accuracy stayed at 36%.</strong> Version 2 changed both, along with the matching rules, and it rose to 95%. Version 3 kept the rules and rewrote the program.</p>
 <table>
-<thead><tr><th scope="col"><span class="hidden-text">Part</span></th><th scope="col">Version 0</th><th scope="col">Version 1</th><th scope="col">Version 2</th></tr></thead>
+<thead><tr><th scope="col"><span class="hidden-text">Part</span></th><th scope="col">Version 0</th><th scope="col">Version 1</th><th scope="col">Version 2</th><th scope="col">Version 3</th></tr></thead>
 <tbody>
-<tr><th scope="row">Text reading</th><td data-label="Version 0">EasyOCR</td><td class="same" data-label="Version 1">No change</td><td class="changed" data-label="Version 2">RapidOCR</td></tr>
-<tr><th scope="row">Names searched</th><td data-label="Version 0">About 22,000 US product names</td><td class="same" data-label="Version 1">No change, except 10 names added</td><td class="changed" data-label="Version 2">About 1,900 ingredient names, in international spelling</td></tr>
-<tr><th scope="row">Comparing names</th><td data-label="Version 0">The <code>thefuzz</code> library</td><td class="changed" data-label="Version 1">Own edit distance code, in Python and C</td><td class="changed" data-label="Version 2">The same code, but strengths and extra words are removed first</td></tr>
-<tr><th scope="row">Match needed</th><td data-label="Version 0">Over 85%</td><td class="changed" data-label="Version 1">Over 75%, but a wrong letter counts as one change, not two</td><td class="changed" data-label="Version 2">At least 85%. When two names are close, it answers “Could be X or Y”</td></tr>
-<tr><th scope="row">Server</th><td data-label="Version 0">Django</td><td class="changed" data-label="Version 1">FastAPI</td><td class="same" data-label="Version 2">No change</td></tr>
-<tr><th scope="row">Phone apps</th><td data-label="Version 0">Android, in Java</td><td class="same" data-label="Version 1">No change</td><td class="changed" data-label="Version 2">New apps with more checks and clearer results: Android in Kotlin, and iPhone in Swift</td></tr>
+<tr><th scope="row">Text reading</th><td data-label="Version 0">EasyOCR</td><td class="same" data-label="Version 1">No change</td><td class="changed" data-label="Version 2">RapidOCR</td><td class="changed" data-label="Version 3">RapidOCR’s steps and models, in our own C++ code</td></tr>
+<tr><th scope="row">Names searched</th><td data-label="Version 0">About 22,000 US product names</td><td class="same" data-label="Version 1">No change, except 10 names added</td><td class="changed" data-label="Version 2">About 1,900 ingredient names, in international spelling</td><td class="same" data-label="Version 3">No change</td></tr>
+<tr><th scope="row">Comparing names</th><td data-label="Version 0">The <code>thefuzz</code> library</td><td class="changed" data-label="Version 1">Own edit distance code, in Python and C</td><td class="changed" data-label="Version 2">The same code, but strengths and extra words are removed first</td><td class="same" data-label="Version 3">The same rules, in C++</td></tr>
+<tr><th scope="row">Match needed</th><td data-label="Version 0">Over 85%</td><td class="changed" data-label="Version 1">Over 75%, but a wrong letter counts as one change, not two</td><td class="changed" data-label="Version 2">At least 85%. When two names are close, it answers “Could be X or Y”</td><td class="same" data-label="Version 3">No change</td></tr>
+<tr><th scope="row">Server</th><td data-label="Version 0">Django</td><td class="changed" data-label="Version 1">FastAPI</td><td class="same" data-label="Version 2">No change</td><td class="changed" data-label="Version 3">Crow, in C++, for the web page only</td></tr>
+<tr><th scope="row">Phone apps</th><td data-label="Version 0">Android, in Java</td><td class="same" data-label="Version 1">No change</td><td class="changed" data-label="Version 2">New apps with more checks and clearer results: Android in Kotlin, and iPhone in Swift</td><td class="changed" data-label="Version 3">They read the photo on the phone and need no server of ours</td></tr>
 </tbody>
 </table>
-<p class="soft">The iPhone app has not been built yet. The matching is explained in full for <a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-v1/blob/main/docs/matching.md">version 1</a> and <a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-v2/blob/main/docs/matching-v2.md">version 2</a>.</p>
+<p class="soft">The iPhone apps of versions 2 and 3 are written, but have never been compiled or run. The matching is explained in full for <a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-v1/blob/main/docs/matching.md">version 1</a> and <a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-v2/blob/main/docs/matching-v2.md">version 2</a>.</p>
 </div>
 </details>
 </section>
@@ -188,25 +189,47 @@
 <div class="bar"><span>EasyOCR</span><b>4.5 GB</b><div><i style="--share:100%"></i></div></div>
 <div class="bar new"><span>RapidOCR</span><b>0.5 GB</b><div><i style="--share:11.1%"></i></div></div></div></div>
 </section>
+<section class="band deep" id="version3">
+<h2>Version 3 reads the packet on the phone</h2>
+<p>In versions 0 to 2, the phone sends the photo to a computer that runs our program. Version 3 is an experiment to do without that computer. Its Android app reads the photo itself, then asks two US government services, RxNav and openFDA, about the medicine.</p>
+<div class="two">
+<div><h3>Photos with every medicine right, of 143</h3>
+<div class="bar new"><span>Web page, photos in full size</span><b>136</b><div><i style="--share:95.1%"></i></div></div>
+<div class="bar new"><span>Android app, photos made smaller</span><b>135</b><div><i style="--share:94.4%"></i></div></div>
+<p class="soft bar-note">The app shrinks photos to 1000 pixels to save time. It named only some of the medicines in 2 photos, a wrong one in none, and found nothing in 6. The smaller photos were scored on a laptop, before the lighter model below was added.</p></div>
+<div class="amounts"><h3>Time from the tap to the name</h3>
+<div class="bar"><span>Camera running while reading</span><b>12.9 sec</b><div><i style="--share:100%"></i></div></div>
+<div class="bar new"><span>Camera stopped, calmer animation (now)</span><b>6.0 sec</b><div><i style="--share:46.5%"></i></div></div>
+<p class="soft bar-note">Medians in the real app on an OPPO A5 Pro, a budget phone, with two saved photos of camera size. One real packet, scanned four times, gave the name after 5.6 sec (median).</p></div></div>
+<div class="two">
+<div><h3>Our first tests hid the main cause</h3><p>They timed only the reading, without the app’s screen. In the real app the wait was much longer. The live camera and an animation drawn 90 times a second slowed the reading down.</p><p>Now the camera and its light stop while a photo is read, and the animation is drawn 25 times a second.</p></div>
+<div class="amounts"><h3>Reading only, without the app’s screen</h3>
+<div class="bar"><span>One reading model</span><b>10.1 sec</b><div><i style="--share:100%"></i></div></div>
+<div class="bar new"><span>With a lighter model for the rest (now)</span><b>5.6 sec</b><div><i style="--share:55.4%"></i></div></div>
+<p class="soft bar-note">A user waits longer than this. Time to read every line, the median of eight large photos whose largest lines gave a name. Two other photos gained nothing.</p></div></div>
+<div class="two">
+<div><h3>The fastest mix was not safe enough</h3><p>The usual model still finds all the lines and reads the 12 largest. The lighter one reads the rest, and only after a name was found. When it also found the lines, Betamethasone became Methadone, a different medicine, on two photos.</p><p>By the saved text, the mix we chose changes no names. A sample of 72 scans agreed, but there was no full new run. The rule was found on these same photos, so it still needs new ones as proof.</p></div>
+<div><h3>No faster on a laptop, but less memory</h3><p>The web page of version 3 was not measurably faster than that of version 2. It used 411 MB of memory at most, against 526 MB. <a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-Performance/blob/main/v3/summary.md">All the measurements</a></p></div></div>
+</section>
 <section class="band field" id="limits">
 <div class="label">
 <h2>What these results do not show</h2>
 <ul>
-<li><h3>It is not safe to rely on</h3>RapidOCR once read “Warfarin 2 mg” as “2 g”. The medicine counted as right, although the strength was wrong by a thousand times. Always read the packet.</li>
-<li><h3>143 photos is a small test</h3>The true share for version 2 on photos like these is likely between 90% and 98%. Some photos show the same product, so the real uncertainty is a little larger.</li>
+<li><h3>It is not safe to rely on</h3>A program can misread a packet: RapidOCR once read “Warfarin 2 mg” as “2 g”. Versions 2 and 3 therefore show no strength. A name can be wrong too, so always read the packet.</li>
+<li><h3>143 photos is a small test</h3>The true share for versions 2 and 3 on photos like these is likely between 90% and 98%. Some photos show the same product, so the real uncertainty is a little larger.</li>
 <li><h3>The packets are alike</h3>Most are Indian packets with English names. Other countries, languages and designs may give different results.</li>
 <li><h3>RapidOCR may have a small advantage</h3>The new name matching was adjusted on text that RapidOCR had read from other photos. Counting only names read letter for letter, with no name matching, RapidOCR still led: 91% against 63%.</li>
 <li><h3>Two choices came after the results</h3>Different names for the same salt or spelling count as right, for both EasyOCR and RapidOCR. One alias, for dapagliflozin, was added to the name matching. One of version 0’s four wrong photos, english_025, only shows two spellings of cyclosporine.</li>
-<li><h3>Only reading and matching were tested</h3>The label lookup, the web page and the phone apps are not part of these figures. The iPhone app has never been built.</li>
+<li><h3>Only reading and matching were tested</h3>The label lookup and the design of the web pages and apps are not part of the accuracy figures. Version 3’s Android app was tried on one real packet, on one phone. That shows how long it takes, not how often it is right. The iPhone apps have never been compiled or run.</li>
 </ul>
 </div>
 </section>
 <section class="band" id="photos">
 <h2>See the answer for every photo</h2>
-<p>The photos belong to their authors, so only their file names are listed here. Versions 0 and 1 give US product names, which can include a strength or form.</p>
+<p>The photos belong to their authors, so only their file names are listed here. Versions 0 and 1 give US product names, which can include a strength or form. For version 3, these are the answers of the web page.</p>
 <div class="tools" role="group" aria-label="Filter the photos"><div class="chips slider"><button data-show="v2" aria-pressed="true">Version 2 not fully right</button><button data-show="wrong" aria-pressed="false">Wrong medicine named</button><button data-show="all" aria-pressed="false">All photos</button></div><input id="find" type="search" placeholder="Search for a medicine or photo" aria-label="Search for a medicine or photo"></div>
 <p class="soft count" id="count" role="status"></p>
-<div class="rows" tabindex="0" role="region" aria-label="Answers for each photo"><table><thead><tr><th>Photo</th><th>On the packet</th><th>Version 0</th><th>Version 1</th><th>Version 2</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="rows" tabindex="0" role="region" aria-label="Answers for each photo"><table><thead><tr><th>Photo</th><th>On the packet</th><th>Version 0</th><th>Version 1</th><th>Version 2</th><th>Version 3</th></tr></thead><tbody id="rows"></tbody></table></div>
 </section>
 <section class="band field" id="verify">
 <h2>Check it yourself</h2>
@@ -230,6 +253,7 @@
 <div><h3><a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-v0">MedicineRecognitionSystem-v0</a></h3><p>The first version: Django, EasyOCR and an Android app.</p></div>
 <div><h3><a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-v1">MedicineRecognitionSystem-v1</a></h3><p>The second version: FastAPI and EasyOCR, with the web page and Android app of version 0.</p></div>
 <div><h3><a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-v2">MedicineRecognitionSystem-v2</a></h3><p>The third version: RapidOCR and the new name matching. Also has the benchmark, the saved text and the correct answers.</p></div>
+<div><h3><a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-v3">MedicineRecognitionSystem-v3</a></h3><p>The fourth version, an experiment: the program in C++, a Crow server for the web page, and an Android app that works without our server.</p></div>
 <div><h3><a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-Performance">MedicineRecognitionSystem-Performance</a></h3><p>The results for each photo, how they were measured, and the script that counts them.</p></div>
 <div><h3><a href="https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-Screenshots">MedicineRecognitionSystem-Screenshots</a></h3><p>What the web page and the Android app look like in each version.</p></div>
 </div>

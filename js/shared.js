@@ -22,6 +22,12 @@ const VERSIONS = [
     how: "RapidOCR, new name matching",
     speed: "Reads large photos about 4× as fast as version 1",
   },
+  {
+    id: "v3",
+    name: "Version 3",
+    how: "RapidOCR and the matching of version 2, in C++",
+    speed: "Not measurably faster than version 2",
+  },
 ];
 
 /** What a version answered for a photo: its verdict, and the names it gave. */

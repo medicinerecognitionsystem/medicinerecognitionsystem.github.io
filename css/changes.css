@@ -65,7 +65,7 @@
 
 .changes th,
 .changes td {
-  padding: 17px 32px 17px 0;
+  padding: 17px 24px 17px 0;
 }
 
 .changes tbody th {
@@ -80,7 +80,7 @@
 }
 
 .changes thead th:first-child {
-  width: 17%;
+  width: 14%;
 }
 
 .changes td {
@@ -127,7 +127,7 @@
     padding: 6px 20px 16px;
   }
 
-  /* Each subject becomes a heading with the three versions below it. */
+  /* Each subject becomes a heading with the four versions below it. */
   .changes thead {
     display: none;
   }

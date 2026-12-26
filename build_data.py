@@ -16,6 +16,7 @@ FILES = {
     "v0": "v0/per-photo/held-out-{}-photos.csv",
     "v1": "v1/per-photo/held-out-{}-photos.csv",
     "v2": "v2/per-photo/held-out-{}-photos-rapidocr.csv",
+    "v3": "v3/per-photo/held-out-{}-photos-web-page.csv",
 }
 
 
@@ -34,7 +35,7 @@ def main() -> None:
                     })
                     named = row[f"{version}_matched_names"].replace(" + ", ", ").replace("+", ", ")
                     photo[version] = [row["verdict"], named]
-    assert len(photos) == 143 and all(len(p) == 6 for p in photos.values())
+    assert len(photos) == 143 and all(len(p) == 7 for p in photos.values())
     lines = ",\n".join(json.dumps(p, ensure_ascii=False) for p in photos.values())
     (HERE / "js" / "data.js").write_text(
         f"// Written by build_data.py. Do not edit by hand.\nconst PHOTOS = [\n{lines}\n];\n",

@@ -2,17 +2,17 @@
 
 .versions {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: clamp(8px, 2.2vw, 28px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: clamp(8px, 1.6vw, 20px);
 }
 
-/* The packs share their five rows, so that the pockets stay level. */
+/* Packs beside each other share their five rows, so that the pockets stay level. */
 .pack {
   display: grid;
   grid-row: span 5;
   grid-template-rows: subgrid;
   align-content: start;
-  padding: clamp(18px, 2.2vw, 28px);
+  padding: clamp(16px, 1.8vw, 24px);
   border-radius: 30px;
   background: var(--card);
   box-shadow: 0 18px 40px -22px #0a2a4799, inset 0 0 0 1px var(--line);
@@ -29,13 +29,13 @@
 }
 
 .big {
-  font-size: clamp(34px, 6.4vw, 84px);
+  font-size: clamp(44px, 5.2vw, 68px);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.05em;
 }
 
-.pack:last-child .big {
+.pack:nth-child(n + 3) .big {
   color: var(--right);
 }
 
@@ -78,7 +78,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 16px 32px;
-  min-height: 176px;
+  min-height: 184px;
   margin-bottom: clamp(8px, 2.2vw, 28px);
   padding: 18px 26px;
   border-radius: 24px;
@@ -101,7 +101,7 @@
 
 .detail ul {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px 24px;
   margin: 0;
   padding: 0;
@@ -242,19 +242,38 @@
   }
 }
 
+/* The answers wrap more often here. */
+@media (max-width: 1200px) {
+  .detail {
+    min-height: 232px;
+  }
+}
+
+/* Two packs beside each other, and two below */
+@media (max-width: 900px) {
+  .pack:nth-child(n + 3) {
+    margin-top: clamp(8px, 2.2vw, 20px);
+  }
+
+  .versions,
+  .detail ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 640px) {
   /* Room for the longest answer, so that the buttons never move */
   .detail {
     grid-template-columns: minmax(0, 1fr);
     align-content: space-between;
     align-items: start;
-    min-height: 318px;
+    min-height: 346px;
     padding: 16px 18px;
   }
 
   .detail ul {
     grid-template-columns: minmax(0, 1fr);
-    min-height: 100px;
+    min-height: 128px;
   }
 
   .detail li {
@@ -344,6 +363,6 @@
   }
 
   .detail {
-    min-height: 390px;
+    min-height: 466px;
   }
 }
